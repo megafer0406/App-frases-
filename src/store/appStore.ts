@@ -21,6 +21,7 @@ import {
   guardarProgreso,
   iniciarSesionEnLaNube,
   leerProgreso,
+  avisarBienvenidaUnaVez,
   registrarEnLaNube,
   sesionEnLaNube,
 } from '../services/cuentas'
@@ -429,6 +430,7 @@ export async function restaurarSesionEnLaNube(): Promise<void> {
   if (!cuentasEnLaNube) return
   const sesion = await sesionEnLaNube()
   if (!sesion) return
+  void avisarBienvenidaUnaVez()
   const datos = await leerProgreso(sesion.userId).catch(() => null)
   useAppStore.setState((s) => ({
     accounts: [

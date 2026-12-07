@@ -10,7 +10,7 @@ const COLOR = {
   sol: '#e8a55b',
   linea: '#e6dccd',
 }
-const SOPORTE = 'pensadia.app@gmail.com'
+const SOPORTE = process.env.VITE_CONTACTO_EMAIL || ''
 
 /** Símbolo del sol sobre el horizonte, en SVG inline (funciona en la mayoría de clientes de correo). */
 function sol(size = 44) {
@@ -120,11 +120,11 @@ export function resumenMensual({ nombre = '', mes, lecciones, diasDeRacha, enlac
               <div style="font:400 40px 'DM Serif Display',Georgia,serif;color:${COLOR.terracota}">${lecciones}</div>
               <div style="font:14px Manrope,Arial,sans-serif;color:${COLOR.tenue}">lecciones</div>
             </td>
-            <td width="12"></td>
+            ${diasDeRacha == null ? '' : `<td width="12"></td>
             <td align="center" style="padding:18px;background:${COLOR.fondo};border-radius:18px">
               <div style="font:400 40px 'DM Serif Display',Georgia,serif;color:${COLOR.terracota}">${diasDeRacha}</div>
               <div style="font:14px Manrope,Arial,sans-serif;color:${COLOR.tenue}">días de racha</div>
-            </td>
+            </td>`}
           </tr>
         </table>
         ${p('Cada mes que sigues, se acumula algo que se queda. Sigue así.')}

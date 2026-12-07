@@ -70,6 +70,26 @@ export async function sesionEnLaNube(): Promise<{ userId: string; nombre: string
   return { userId: user.id, nombre: String(user.user_metadata?.nombre ?? ''), email: user.email ?? '' }
 }
 
+/** Pide al servidor el correo de bienvenida, una sola vez por navegador. El servidor verifica la sesión. */
+export async function avisarBienvenidaUnaVez(): Promise<void> {
+  if (!client) return
+  const llave = 'pensadia-bienvenida-enviada'
+  try {
+    if (localStorage.getItem(llave)) return
+    const { data } = await client.auth.getSession()
+    const token = data.session?.access_token
+    if (!token) return
+    const r = await fetch('/api/correo', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tipo: 'bienvenida' }),
+    })
+    if (r.ok) localStorage.setItem(llave, '1')
+  } catch {
+    // Sin conexión o sin servidor: se intenta de nuevo en la siguiente visita.
+  }
+}
+
 /** Progreso guardado en la nube para la usuaria con sesión. null si no hay fila todavía. */
 export async function leerProgreso(userId: string): Promise<UserData | null> {
   if (!client) return null
